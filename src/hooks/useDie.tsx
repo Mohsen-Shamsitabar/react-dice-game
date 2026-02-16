@@ -3,6 +3,7 @@ import {
   DIE_SIZE,
   INITIAL_STATE,
   MAX_QUEUE_LENGTH,
+  ROLL_MOVE_LENGTH,
 } from "@/constants/die-settings.ts";
 import type { Die, Move, Rotation } from "@/types/die.ts";
 import assertNever from "@/utilities/assert-never.ts";
@@ -89,7 +90,7 @@ export const useDie = (): Die => {
   const roll = () => {
     if (moveQueue.current.length >= maxQueueLength.current) return;
 
-    const MOVE_COUNT = 10;
+    const MOVE_COUNT = ROLL_MOVE_LENGTH;
 
     for (let i = 0; i < MOVE_COUNT; i++) {
       const rngNum = Math.random() * 3;
@@ -137,27 +138,27 @@ export const useDie = (): Die => {
         >
           <DieFace
             value={faces.front}
-            transform={`translateZ(${halfSize}px)`}
+            style={{ transform: `translateZ(${halfSize}px)` }}
           />
           <DieFace
             value={faces.back}
-            transform={`rotateY(180deg) translateZ(${halfSize}px)`}
+            style={{ transform: `rotateY(180deg) translateZ(${halfSize}px)` }}
           />
           <DieFace
             value={faces.right}
-            transform={`rotateY(90deg) translateZ(${halfSize}px)`}
+            style={{ transform: `rotateY(90deg) translateZ(${halfSize}px)` }}
           />
           <DieFace
             value={faces.left}
-            transform={`rotateY(-90deg) translateZ(${halfSize}px)`}
+            style={{ transform: `rotateY(-90deg) translateZ(${halfSize}px)` }}
           />
           <DieFace
             value={faces.top}
-            transform={`rotateX(90deg) translateZ(${halfSize}px)`}
+            style={{ transform: `rotateX(90deg) translateZ(${halfSize}px)` }}
           />
           <DieFace
             value={faces.bottom}
-            transform={`rotateX(-90deg) translateZ(${halfSize}px)`}
+            style={{ transform: `rotateX(-90deg) translateZ(${halfSize}px)` }}
           />
         </div>
       </div>

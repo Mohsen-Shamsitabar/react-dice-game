@@ -13,7 +13,7 @@ export type Die = {
   value: DieValue;
 };
 
-export type DieState = {
+export type DieFaces = {
   front: number;
   back: number;
   right: number;

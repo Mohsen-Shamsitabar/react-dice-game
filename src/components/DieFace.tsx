@@ -1,13 +1,15 @@
 import { DOTS_MAP } from "@/constants/die-settings.ts";
 import cn from "@/utilities/cn.ts";
+import type { CSSProperties } from "react";
 
 type DieFaceProps = {
   value: number;
-  transform: React.CSSProperties["transform"];
+  style?: CSSProperties;
+  className?: string;
 };
 
 const DieFace = (props: DieFaceProps) => {
-  const { value, transform } = props;
+  const { value, style, className } = props;
 
   const renderDots = () => {
     const currentDots = DOTS_MAP.get(value);
@@ -28,8 +30,11 @@ const DieFace = (props: DieFaceProps) => {
 
   return (
     <div
-      className="border-die-border bg-die absolute h-full w-full border-2 shadow-inner transition-all backface-hidden"
-      style={{ transform }}
+      className={cn(
+        "border-die-border bg-die absolute h-full w-full border-2 shadow-inner transition-all backface-hidden",
+        className,
+      )}
+      style={{ ...style }}
     >
       <div className="grid h-full w-full grid-cols-3 grid-rows-3 gap-1 p-2">
         {renderDots()}

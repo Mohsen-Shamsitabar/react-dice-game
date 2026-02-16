@@ -1,7 +1,7 @@
-import type { DieState, Move } from "@/types/die.ts";
+import type { DieFaces, Move } from "@/types/die.ts";
 import assertNever from "@/utilities/assert-never.ts";
 
-const getFacesByMove = (state: DieState, move: Move): DieState => {
+const getFacesByMove = (state: DieFaces, move: Move): DieFaces => {
   switch (move) {
     case "LEFT":
       return {

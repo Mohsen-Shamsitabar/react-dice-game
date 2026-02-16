@@ -1,4 +1,6 @@
 import { Separator } from "@/components/ui/separator.tsx";
+import { TOTAL_SCORE_GOAL } from "@/constants/game-settings.ts";
+import { useGameStateManager } from "@/providers/GameStateManager.tsx";
 import cn from "@/utilities/cn.ts";
 
 const Divider = () => {
@@ -13,38 +15,64 @@ const Divider = () => {
 type InfoDisplayerProps = {
   contents: [string, string, string, string];
   className?: string;
+  scoreColor?: string;
 };
 
 const InfoDisplayer = (props: InfoDisplayerProps) => {
-  const { contents, className } = props;
+  const { contents, className, scoreColor } = props;
+  const [title, total, round, selected] = contents;
 
   return (
     <ol className={cn("flex flex-col items-center", className)}>
-      <li className="font-medium">{contents[0]}</li>
-      <li className="text-lg font-bold">{contents[1]}</li>
-      <li className="text-slate-500">{contents[2]}</li>
-      <li className="text-slate-500">{contents[3]}</li>
+      <li className="font-medium">{title}</li>
+      <li
+        className={"text-lg font-bold"}
+        style={{
+          color: scoreColor,
+        }}
+      >
+        {total}
+      </li>
+      <li className="text-slate-500">{round}</li>
+      <li className="text-slate-500">{selected}</li>
     </ol>
   );
 };
 
 const ScoreSheet = () => {
+  const { players } = useGameStateManager();
+  const [player1, player2] = players;
+
   return (
     <div className="flex flex-row items-center gap-x-2">
       <InfoDisplayer
-        className="items-end! [&>:nth-child(2)]:text-blue-600"
-        contents={["Player1", "0", "0", "0"]}
+        className={`items-end!`}
+        contents={[
+          player1.name,
+          `${player1.totalScore}`,
+          `${player1.roundScore}`,
+          `${player1.selectedScore}`,
+        ]}
+        scoreColor={player1.color}
       />
 
       <Divider />
 
-      <InfoDisplayer contents={["Goal", "8000", "Round", "Selected"]} />
+      <InfoDisplayer
+        contents={["Goal", `${TOTAL_SCORE_GOAL}`, "Round", "Selected"]}
+      />
 
       <Divider />
 
       <InfoDisplayer
-        className="items-start! [&>:nth-child(2)]:text-red-600"
-        contents={["Player2", "0", "0", "0"]}
+        className={`items-start! [&>:nth-child(2)]:text-[${player2.color}]`}
+        contents={[
+          `${player2.name}`,
+          `${player2.totalScore}`,
+          `${player2.roundScore}`,
+          `${player2.selectedScore}`,
+        ]}
+        scoreColor={player2.color}
       />
     </div>
   );

@@ -1,13 +1,3 @@
-/**
- * This algorithm will calculate the moves with higher length,
- * thats why we start with checking the straigth combos and finish on singles.
- *
- * This is because we are using a counter, and each time we calculate a socre,
- * we decrement the counter value for that face.
- *
- * switching the orders will cause major bugs!
- */
-
 import type { DieValue } from "@/types/die.ts";
 
 type ScoreResult = number;
@@ -31,25 +21,15 @@ const SINGLE_SCORES = {
  * ***longer/higher values MUST COME first!***
  */
 const STRAIGHT_COMBOS: StraightCombo[] = [
-  {
-    pattern: [1, 2, 3, 4, 5, 6],
-    score: 1500,
-  },
-  {
-    pattern: [2, 3, 4, 5, 6],
-    score: 750,
-  },
-  {
-    pattern: [1, 2, 3, 4, 5],
-    score: 500,
-  },
+  { pattern: [1, 2, 3, 4, 5, 6], score: 1500 },
+  { pattern: [2, 3, 4, 5, 6], score: 750 },
+  { pattern: [1, 2, 3, 4, 5], score: 500 },
 ] as const;
 
 const makeCounter = (dieValues: DieValue[]): DieValueCounter => {
   const counts: DieValueCounter = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
 
-  for (const dieValue of dieValues) counts[dieValue]!++;
-
+  for (const v of dieValues) counts[v]!++;
   return counts;
 };
 
@@ -57,7 +37,6 @@ const scoreOfKind = (value: DieValue, count: number): number => {
   if (count < 3) return 0;
 
   const base = value === 1 ? 1000 : value * 100;
-
   let multiplier = 1;
 
   if (count === 4) multiplier = 2;
@@ -69,18 +48,14 @@ const scoreOfKind = (value: DieValue, count: number): number => {
 
 const scoreDice = (dice: DieValue[]): ScoreResult => {
   const dieValueCounter = makeCounter(dice);
-
   let totalScore = 0;
 
   // ---- 1) Straights ----
-  for (const straightCombo of STRAIGHT_COMBOS) {
-    const { pattern, score } = straightCombo;
-
+  for (const { pattern, score } of STRAIGHT_COMBOS) {
     const canTake = pattern.every(v => dieValueCounter[v]! >= 1);
 
     if (!canTake) continue;
 
-    // consume dice
     for (const v of pattern) {
       dieValueCounter[v]!--;
     }
@@ -95,11 +70,9 @@ const scoreDice = (dice: DieValue[]): ScoreResult => {
 
   if (pairs.length === 3) {
     pairs.forEach(v => (dieValueCounter[v]! -= 2));
-
     totalScore += PAIRS_SCORE;
   } else if (triples.length === 2) {
     triples.forEach(v => (dieValueCounter[v]! -= 3));
-
     totalScore += TRIPLES_SCORE;
   }
 
@@ -128,6 +101,11 @@ const scoreDice = (dice: DieValue[]): ScoreResult => {
       totalScore += score;
     }
   }
+
+  // ---- 5) VALIDATION: all dice must be consumed ----
+  const hasLeftovers = DIE_FACES.some(v => dieValueCounter[v]! > 0);
+
+  if (hasLeftovers) return 0;
 
   return totalScore;
 };

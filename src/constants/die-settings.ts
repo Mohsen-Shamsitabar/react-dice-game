@@ -1,4 +1,4 @@
-import type { DieState } from "@/types/die.ts";
+import type { DieFaces } from "@/types/die.ts";
 
 export const DIE_SIZE = 64;
 
@@ -11,9 +11,10 @@ export const DOTS_MAP = new Map<number, boolean[]>([
   [6, [true, false, true, true, false, true, true, false, true]],
 ]);
 
+export const ROLL_MOVE_LENGTH = 10;
 export const MAX_QUEUE_LENGTH = 63;
 
-export const INITIAL_STATE: DieState = {
+export const INITIAL_STATE: DieFaces = {
   front: 1,
   right: 2,
   back: 6,
