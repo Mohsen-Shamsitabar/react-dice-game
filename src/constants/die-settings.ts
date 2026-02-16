@@ -1,6 +1,6 @@
-import type { DiceState } from "@/types/dice.ts";
+import type { DieFaces } from "@/types/die.ts";
 
-export const DICE_SIZE = 128;
+export const DIE_SIZE = 64;
 
 export const DOTS_MAP = new Map<number, boolean[]>([
   [1, [false, false, false, false, true, false, false, false, false]],
@@ -11,9 +11,10 @@ export const DOTS_MAP = new Map<number, boolean[]>([
   [6, [true, false, true, true, false, true, true, false, true]],
 ]);
 
+export const ROLL_MOVE_LENGTH = 10;
 export const MAX_QUEUE_LENGTH = 63;
 
-export const INITIAL_STATE: DiceState = {
+export const INITIAL_STATE: DieFaces = {
   front: 1,
   right: 2,
   back: 6,

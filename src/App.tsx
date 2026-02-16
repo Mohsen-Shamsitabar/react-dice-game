@@ -1,10 +1,14 @@
-import DiceRoll from "@/components/DiceRoll.tsx";
+import { GameStateManagerProvider } from "@/providers/GameStateManager.tsx";
+import { InputManagerProvider } from "@/providers/InputManager.tsx";
+import DiceGame from "@/views/DiceGame.tsx";
 
 const App = () => {
   return (
-    <main className="size-full">
-      <DiceRoll />
-    </main>
+    <GameStateManagerProvider>
+      <InputManagerProvider>
+        <DiceGame />
+      </InputManagerProvider>
+    </GameStateManagerProvider>
   );
 };
 
