@@ -1,20 +1,22 @@
-import type { DieValue } from "@/types/die.ts";
+import type { Die } from "@/types/die.ts";
 
-export type GameState = {
-  totalScoreGoal: number;
-
-  firstPlayerName: string;
-  firstPlayerTotalScore: number;
-
-  secondPlayerName: string;
-  secondPlayerTotalScore: number;
+export type Player = {
+  name: string;
+  totalScore: number;
+  roundScore: number;
+  selectedScore: number;
+  color: string;
 };
 
-export type RoundState = {
-  activePlayer: string;
-  isRolling: boolean;
-  selectedDice: DieValue[];
+export type GameState = {
+  players: [Player, Player];
+  victoriousPlayer: Player | null;
+  updateActivePlayerData: (newPlayerData: Partial<Player>) => void;
+  changePlayer: (options: { shouldScore: boolean }) => void;
+  getActivePlayer: () => Player;
+};
 
-  roundScore: number;
-  selectedScore: number; // can be calculated
+export type SelectedDie = {
+  id: string;
+  value: Die["value"];
 };
